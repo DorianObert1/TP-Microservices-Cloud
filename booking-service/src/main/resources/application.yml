@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: booking-service
+
+aws:
+  region: ${AWS_REGION:eu-west-3}
+  dynamodb:
+    table-name: ${DYNAMODB_TABLE_BOOKINGS:utopios-bookings}
+
+services:
+  event-url: ${EVENT_SERVICE_URL:http://localhost:8081}
+  ticket-url: ${TICKET_SERVICE_URL:http://localhost:8082}
+
+http:
+  client:
+    connect-timeout-seconds: 5
+    read-timeout-seconds: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

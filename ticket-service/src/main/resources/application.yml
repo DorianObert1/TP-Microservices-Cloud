@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ticket-service
+
+aws:
+  region: ${AWS_REGION:eu-west-3}
+  s3:
+    bucket: ${S3_BUCKET_TICKETS:utopios-tickets-local}
+    presigned-url-duration-minutes: ${PRESIGNED_URL_DURATION_MINUTES:60}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
